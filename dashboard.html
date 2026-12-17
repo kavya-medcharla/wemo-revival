@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home · Wemo Revival</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#192d30;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(1120px,92%);margin:auto;padding-bottom:50px}
+header,nav,.row,.tools,label{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:86px}strong{font-size:20px;letter-spacing:-.7px}strong svg{vertical-align:middle;margin-right:9px}
+button{cursor:pointer;border:1px solid #d9ded9;background:white;border-radius:24px;color:inherit;font:inherit;font-size:14px;font-weight:550;padding:10px 16px}
+button:hover:enabled{border-color:#54817a}button:disabled,input:disabled{cursor:default}
+#mode{font-size:13px;font-weight:550;color:#416861}
+.hero{position:relative;overflow:hidden;background:#153c40;color:#fff;border-radius:26px;padding:37px 40px;isolation:isolate}
+.hero svg{position:absolute;height:100%;right:0;bottom:0;z-index:-1}
+h1{font-size:clamp(32px,4vw,52px);margin:12px 0 9px;letter-spacing:-.05em}
+small{font-size:11px;font-weight:700;letter-spacing:2px;color:#abd3c9}
+#stamp{color:#c1d7d2;font-size:14px}
+nav{margin:30px 0 18px;flex-wrap:wrap}h2{margin:0;font-size:22px;letter-spacing:-.6px}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+article{background:white;border:1px solid #e1e5dd;border-radius:21px;padding:21px;box-shadow:0 3px 7px #18363304}
+article.on{background:#fff4d8;border-color:#f3d99b}
+.icon{display:grid;place-items:center;border-radius:50%;width:46px;height:46px;background:#edf2ef;color:#546c68}
+.on .icon{background:#ffce66;color:#563601}
+.toggle{padding:0;border:none;background:#c0cac8;width:52px;height:31px;position:relative}
+.toggle:after{content:"";position:absolute;left:4px;top:4px;background:white;width:23px;height:23px;border-radius:50%;transition:transform .16s;box-shadow:0 1px 4px #0002}
+.on .toggle{background:#17675c}.on .toggle:after{transform:translateX(21px)}
+.toggle:disabled{opacity:.55}
+h3{font-size:18px;margin:20px 0 6px;letter-spacing:-.45px;overflow-wrap:anywhere}
+.meta,label,details{color:#586e6b;font-size:13px}
+label{margin-top:20px}input{accent-color:#17675c;width:100%;margin:10px 0 0;cursor:pointer}
+summary{cursor:pointer}details{margin-top:16px;overflow-wrap:anywhere;line-height:1.6}
+#notice{color:#923b1c}#notice:empty{display:none}
+@media(max-width:850px){.hero svg{right:-100px}.hero{padding:28px}}
+@media(max-width:660px){.hero svg{height:58%;right:-45px}.hero{padding:24px 20px 95px}header{height:70px}strong{font-size:17px}nav{margin-top:22px}button{padding:9px 12px}#grid{grid-template-columns:1fr}}
+@media(prefers-color-scheme:dark){body{background:#101d20;color:#edf4ef}article,button{background:#203236;border-color:#354747}article.on{background:#463924;border-color:#705935}.meta,label,details,#mode{color:#c1cfcc}#notice{color:#ffbda7}}
+dialog{color:inherit;background:Canvas;border:0;border-radius:22px;width:min(440px,94vw);padding:26px;line-height:1.5}
+dialog::backdrop{background:#08282799}
+dialog label{display:block;margin:14px 0}
+dialog input,dialog select{display:block;width:100%;margin-top:5px;padding:10px;border:1px solid #879691;border-radius:9px;font-size:16px}
+.primary,#add{background:#17675c;color:white;border:0}
+dialog button:disabled{opacity:.5}
+@media(prefers-color-scheme:dark){dialog{color-scheme:dark}}
+@media(max-width:500px){.tools{flex-wrap:wrap}}
+
+.bar{display:flex;gap:9px;flex-wrap:wrap;margin:20px 0}
+#off{background:#163c40;color:white;margin-right:auto}
+.bar button:disabled{opacity:.55}
+#saved{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:12px}
+#saved article{overflow-wrap:anywhere}
+#saved h3{margin-top:8px}
+#saved p{font-size:14px;line-height:1.45}
+#choices label{display:flex;align-items:center;gap:10px;font-size:15px}
+#choices select{width:45%;margin:0}
+#badPlan{color:#b35637}
+@media(max-width:570px){.bar{display:grid;grid-template-columns:1fr 1fr}#off{margin:0}}
+</style>
+<main>
+<header><strong><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#17675c"/><path d="M7 16L16 8L25 16M10 15V24H22V15M16 15V20" stroke="#ffdf89" stroke-width="2.4" fill="none" stroke-linejoin="round"/></svg>Wemo Revival</strong><span id="mode">Connecting…</span></header>
+<section class="hero">
+<svg viewBox="0 0 540 190" aria-hidden="true">
+<defs><linearGradient id="sky"><stop stop-color="#153c40"/><stop offset="1" stop-color="#367671"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0H540V190H0Z"/>
+<circle cx="426" cy="68" r="43" fill="#ffe19b"/>
+<path fill="#255753" d="M0 190Q130 65 250 100T540 55V190Z"/>
+<path fill="#102f35" d="M0 190Q100 140 280 143T540 90V190Z"/>
+<path fill="#528780" d="M156 148V95L218 48H344L407 95V148Z"/>
+<path fill="#0c272c" d="M140 98L216 40H350L421 98H278L216 53L157 98Z"/>
+<path fill="#214b4e" d="M276 98H407V149H276Z"/>
+<path fill="#ffcf76" d="M180 101H208V129H180ZM228 101H254V148H228ZM295 107H381V134H295Z"/>
+<path stroke="#183f42" stroke-width="4" d="M194 101V129M180 115H208M320 107V134M350 107V134"/>
+<path fill="#0b282d" d="M63 166L100 66L139 166ZM399 160L437 74L475 160ZM443 160L488 34L533 160ZM0 190Q200 126 540 153V190Z"/>
+<path fill="#43736a" d="M230 148H253L330 190H230Z"/>
+<path fill="#ffe9ab" d="M132 28l2 6 6 2-6 2-2 6-2-6-6-2 6-2ZM503 13l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/>
+</svg>
+<small>MY HOME</small><h1 id="summary">Finding lights…</h1><div id="stamp">Checking your local network</div>
+</section>
+<section id="actions" hidden>
+<div class="bar">
+<button id="off">⏻　All lights off</button>
+<button id="scene">＋ Scene</button>
+<button id="timer">＋ Timer</button>
+<button id="daily">＋ Schedule</button>
+</div>
+<div id="saved"></div>
+</section>
+<dialog id="editor" aria-labelledby="newTitle">
+<form id="plan">
+<div class="row"><h2 id="newTitle"></h2><button type="button" id="dismiss" aria-label="Close">×</button></div>
+<label>Name<input id="title" required maxlength="48" pattern=".*\S.*"></label>
+<label id="delay">Minutes from now<input type="number" id="minutes" min="1" max="1440" value="15" required></label>
+<label id="clock">Every day · Mac local time<input type="time" id="when" required></label>
+<p id="hint"></p>
+<div id="choices"></div>
+<p role="alert" id="badPlan"></p>
+<button class="primary" id="savePlan">Save</button>
+</form>
+</dialog>
+<nav><h2>Lights</h2><div class="tools"><button id="add">+ Add device</button><button id="scan">Find devices</button><button id="refresh">↻ Refresh</button></div></nav>
+<p role="alert" id="notice"></p><div id="grid"></div>
+<dialog id="wizard" aria-labelledby="wizTitle">
+<div class="row"><h2 id="wizTitle">Add a device</h2><button id="closeSetup" aria-label="Close">×</button></div>
+<section id="intro">
+<p>Use a spare Wemo already broadcasting its own setup network. Leave your working switches paired.</p>
+<p id="instructions"></p>
+<button class="primary" id="findSetup" hidden>Find setup device</button>
+</section>
+<form id="joinForm" hidden autocomplete="off">
+<p id="identity"></p>
+<label>Confirm the serial number from the device label<input id="serial" required autocomplete="off"></label>
+<label>Home Wi-Fi · 2.4 GHz<select id="network" required></select></label>
+<label>Wi-Fi password<input id="secret" type="password" required minlength="8" maxlength="63" autocomplete="new-password"></label>
+<p>This sends the Wi-Fi settings to this Wemo. The password is not saved by the dashboard.</p>
+<button class="primary">Connect device</button>
+</form>
+<section id="verifyStep" hidden>
+<p id="outcome"></p>
+<p>Reconnect your Mac to home Wi-Fi, then check for the same device.</p>
+<button class="primary" id="verifySetup">Verify on home network</button>
+</section>
+<p role="status" id="progress"></p>
+</dialog>
+</main>
+<template id="card">
+<article>
+<div class="row"><div class="icon"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 17C9 14 5 13 5 9a7 7 0 1 1 14 0c0 4-4 5-4 8ZM10 20h4M11 22h2M12 16v-5L10 9m2 2 2-2"/></svg></div><button class="toggle" role="switch"></button></div>
+<h3></h3><div class="meta"></div>
+<div class="level"><label>Brightness <output></output></label><input type="range" min="1" max="100"></div>
+<details><summary>Device details</summary><div></div></details>
+</article>
+</template>
+<script>
+const $ = id => document.getElementById(id)
+let lights = [], writable = false, busy = false
+async function request(path, method='GET', data){
+  const r = await fetch(path,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+  const value = await r.json()
+  if(!r.ok) throw Error(value.detail || 'Request failed')
+  return value
+}
+let pairs=[]
+let plans=[], eligible=[], kind
+const kinds={scene:'Scene',timer:'Timer',daily:'Daily schedule'}
+function textNode(tag,text){
+  const el=document.createElement(tag)
+  el.textContent=text
+  return el
+}
+function lightName(key){
+  return lights.find(d=>d.id===key)?.name || 'Unavailable · '+key.slice(-6)
+}
+async function loadPlans(){
+  const data=await request('/routines')
+  pairs=data.pairs
+  plans=data.items
+  eligible=data.lights
+}
+function showPlans(){
+  $('actions').hidden=false
+  for(const id of ['off','scene','timer','daily']) $(id).disabled=!writable || !eligible.length
+  $('saved').replaceChildren()
+  for(const item of plans){
+    const box=document.createElement('article')
+    const time=item.time?'Daily · '+item.time:item.due?'Timer · '+new Date(item.due*1000).toLocaleString():kinds.scene
+    const meta=textNode('div',time)
+    meta.className='meta'
+    box.append(meta,textNode('h3',item.name))
+    const desc=Object.entries(item.actions).map(([key,on])=>lightName(key)+(on?' on':' off')).join(', ')
+    box.append(textNode('p',desc))
+    if(item.result) box.append(textNode('p',item.last+' · '+item.result))
+    const row=document.createElement('div')
+    row.className='row'
+    if(item.kind==='scene'){
+      const runNow=textNode('button','Run scene')
+      runNow.className='primary'
+      runNow.disabled=!writable
+      runNow.onclick=()=>execute('/routines/'+item.id+'/run')
+      row.append(runNow)
+    }
+    const remove=textNode('button',item.due && !item.last?'Cancel timer':'Delete')
+    remove.disabled=!writable
+    remove.onclick=async()=>{
+      if(!confirm(remove.textContent+' “'+item.name+'”?')) return
+      try{await request('/routines/'+item.id,'DELETE'); await loadPlans(); showPlans()}
+      catch(e){$('notice').textContent=e.message}
+    }
+    row.append(remove)
+    box.append(row)
+    $('saved').append(box)
+  }
+}
+function execute(path,body){
+  run(async()=>{
+    const result=await request(path,'PUT',body)
+    $('notice').textContent=result.failed.length?'Could not confirm: '+result.failed.map(lightName).join(', '):''
+    lights=groupLights(await request('/devices'))
+  })
+}
+$('off').onclick=()=>{
+  if(confirm('Turn off all '+eligible.length+' discovered lights?')) execute('/lights/off',eligible)
+}
+for(const type of Object.keys(kinds)) $(type).onclick=()=>{
+  kind=type
+  $('plan').reset()
+  $('badPlan').textContent=''
+  $('newTitle').textContent='New '+kinds[kind].toLowerCase()
+  $('delay').hidden=$('minutes').disabled=kind!=='timer'
+  $('clock').hidden=$('when').disabled=kind!=='daily'
+  $('hint').textContent=kind==='scene'?'Choose lights to change when you run this scene.':'Keep the Mac awake and the control server running.'
+  $('savePlan').textContent=kind==='timer'?'Start timer':'Save '+kinds[kind].toLowerCase()
+  $('choices').replaceChildren()
+  for(const d of lights.filter(d=>eligible.includes(d.id))){
+    const label=textNode('label',d.name)
+    const select=document.createElement('select')
+    select.dataset.key=d.id
+    select.append(new Option('No change',''),new Option('Turn on','on'),new Option('Turn off','off'))
+    label.append(select)
+    $('choices').append(label)
+  }
+  $('editor').showModal()
+}
+$('dismiss').onclick=()=>$('editor').close()
+$('plan').onsubmit=async e=>{
+  e.preventDefault()
+  const plan={kind,name:$('title').value.trim(),actions:{}}
+  if(kind==='daily') plan.time=$('when').value
+  if(kind==='timer') plan.minutes=Number($('minutes').value)
+  for(const s of $('choices').querySelectorAll('select')) if(s.value) plan.actions[s.dataset.key]=s.value==='on'
+  if(!Object.keys(plan.actions).length){$('badPlan').textContent='Choose at least one light.';return}
+  $('savePlan').disabled=true
+  try{
+    plans.push(await request('/routines','PUT',plan))
+    $('editor').close()
+    showPlans()
+  }catch(e){$('badPlan').textContent=e.message}
+  finally{$('savePlan').disabled=false}
+}
+function groupLights(devices){
+  const remaining=new Map(devices.filter(d=>d.switch).map(d=>[d.id,d]))
+  const groups=[]
+  for(const pair of pairs){
+    const members=pair.ids.map(id=>remaining.get(id)).filter(Boolean)
+    if(!members.length) continue
+    for(const member of members) remaining.delete(member.id)
+    const available=members.filter(d=>d.state===0 || d.state===1)
+    const conflict=available.length===2 && available[0].state!==available[1].state
+    groups.push({id:pair.ids[0],name:pair.name,switch:true,members,conflict,
+      target:available[0]?.id,state:conflict?null:available[0]?.state,
+      partial:available.length<2})
+  }
+  return groups.concat([...remaining.values()]).sort((a,b)=>a.name.localeCompare(b.name)||a.id.localeCompare(b.id))
+}
+function render(){
+  const on = lights.filter(d=>d.state===1).length
+  const unknown = lights.filter(d=>![0,1].includes(d.state)).length
+  $('summary').textContent = lights.length ? on+' of '+lights.length+' lights on' : 'No lights found'
+  $('stamp').textContent = (unknown ? unknown+' unavailable · ' : '')+'Updated '+new Date().toLocaleTimeString()
+  const grid = $('grid')
+  const expanded = new Set([...grid.querySelectorAll('details[open]')].map(el=>el.closest('article').id))
+  const focus = document.activeElement
+  const prior = focus.closest('article')?.id
+  grid.replaceChildren()
+  for(const d of lights){
+    const el = $('card').content.firstElementChild.cloneNode(true)
+    const find = selector=>el.querySelector(selector)
+    el.id=d.id
+    const active=d.state===1, known=active || d.state===0
+    const name=d.name+(lights.some(x=>x!==d && x.name===d.name)?' · '+d.id.slice(-6):'')
+    el.classList.toggle('on',active)
+    find('h3').textContent=name
+    const status=d.conflict?'States differ · Refresh':known?(active?'On':'Off'):'Unavailable'
+    const kind=d.members?(d.partial?'Paired · Missing reading':'2 switches'):(d.dimmable?'Dimmer':'Switch')
+    find('.meta').textContent=status+' · '+kind
+    const toggle=find('button')
+    toggle.setAttribute('aria-label',name)
+    toggle.setAttribute('aria-checked',String(active))
+    toggle.disabled=!writable || !known || !d.switch
+    toggle.onclick=()=>change(d,'state',{on:!active})
+    find('.level').hidden=!d.dimmable
+    const slider=find('input')
+    slider.setAttribute('aria-label',name+' brightness')
+    slider.disabled=!writable || !active || d.brightness==null
+    slider.value=d.brightness??1
+    find('output').textContent=d.brightness==null?'—':d.brightness+'%'
+    slider.oninput=()=>find('output').textContent=slider.value+'%'
+    slider.onchange=()=>change(d,'brightness',{level:Number(slider.value)})
+    find('details').open=expanded.has(d.id)
+    for(const device of d.members || [d]){
+      const title=document.createElement('b')
+      title.textContent=device.name+' · '+(['Off','On'][device.state] || 'Unavailable')
+      find('details div').append(title)
+      for(const item of [device.host+':'+device.port,device.device_class,device.id,device.firmware]){
+        const line=document.createElement('div')
+        line.textContent=item
+        find('details div').append(line)
+      }
+    }
+    grid.append(el)
+    if(prior===d.id) find(focus.localName).focus({preventScroll:true})
+  }
+}
+async function run(action){
+  if(busy) return
+  busy=true
+  $('notice').textContent=''
+  $('actions').inert=true
+  $('grid').inert=true
+  $('scan').disabled=$('refresh').disabled=true
+  $('stamp').textContent='Checking devices…'
+  try {await action(); render()}
+  catch(e){
+    $('notice').textContent=e.message+'. Refresh to check current states.'
+    $('stamp').textContent='Readings may be outdated'
+    $('summary').textContent='Check connection'
+  }finally{
+    busy=false
+    $('actions').inert=false
+    $('grid').inert=false
+    $('scan').disabled=$('refresh').disabled=false
+  }
+}
+function refresh(discover=false){
+  return run(async()=>{
+    const info=await request('/status')
+    writable=info.writes_enabled
+    $('mode').textContent=writable?'● Local control':'Read only'
+    if(!writable) $('notice').textContent='Read only. Restart with ./run-local.sh --control to enable switches.'
+    const result=discover || !info.count ? await request('/discover','POST') : await request('/devices')
+    await loadPlans()
+    lights=groupLights(result)
+    showPlans()
+  })
+}
+function change(d,field,body){
+  run(async()=>{
+    try {
+      const result=await request('/devices/'+encodeURIComponent(d.target || d.id)+'/'+field,'PUT',body)
+      if(d.members){
+        lights=groupLights(await request('/devices'))
+      }else{
+        Object.assign(d,result)
+      }
+    }catch(e){
+      d.state=null
+      if(d.members) for(const member of d.members) member.state=null
+      render()
+      throw e
+    }
+  })
+}
+$('scan').onclick=()=>refresh(true)
+$('refresh').onclick=()=>refresh()
+let candidate, working=false
+const wizard=$('wizard')
+function step(id){
+  for(const key of ['intro','joinForm','verifyStep']) $(key).hidden=key!==id
+}
+async function task(message,fn){
+  if(working) return
+  working=true
+  $('progress').textContent=message
+  wizard.querySelectorAll('button').forEach(b=>b.disabled=true)
+  try{await fn()}catch(e){$('progress').textContent=e.message}
+  finally{
+    working=false
+    wizard.querySelectorAll('button').forEach(b=>b.disabled=false)
+  }
+}
+wizard.oncancel=e=>{if(working)e.preventDefault()}
+wizard.onclose=()=>{
+  $('joinForm').reset()
+  $('network').replaceChildren()
+  candidate=null
+}
+$('closeSetup').onclick=()=>wizard.close()
+$('add').onclick=()=>{
+  step('intro')
+  wizard.showModal()
+  $('findSetup').hidden=true
+  $('instructions').textContent=''
+  task('Checking setup mode…',async()=>{
+    const {enabled}=await request('/setup/mode').catch(()=>({enabled:false}))
+    $('progress').textContent=''
+    $('instructions').textContent=enabled?
+      'In macOS Wi-Fi settings, join the temporary WeMo network for this device. Stay connected even if macOS reports no internet. Return here to continue.':
+      'Setup is locked. When you have a spare device, stop the server in VS Code, run ./run-local.sh --setup and reload this page.'
+    $('findSetup').hidden=!enabled
+  })
+}
+$('findSetup').onclick=()=>task('Looking for the Wemo and nearby networks…',async()=>{
+  candidate=await request('/setup/find','POST')
+  $('progress').textContent=''
+  $('identity').textContent=candidate.model+' · Serial ending in '+candidate.serial.slice(-4)
+  $('network').replaceChildren(new Option('Choose a network',''),...candidate.networks.map(n=>new Option(n,n)))
+  $('serial').value=''
+  step('joinForm')
+})
+$('joinForm').onsubmit=e=>{
+  e.preventDefault()
+  if($('serial').value.trim()!==candidate.serial){
+    $('progress').textContent='Serial number does not match. Check the label.'
+    return
+  }
+  task('Connecting… Keep this window open.',async()=>{
+    const send=request('/setup/join','POST',{token:candidate.token,serial:candidate.serial,
+      ssid:$('network').value,password:$('secret').value})
+    $('secret').value=''
+    step('')
+    let confirmed=false
+    try{confirmed=(await send).confirmed}
+    catch(error){
+      if(error instanceof Error && !(error instanceof TypeError)){
+        step('intro')
+        throw error
+      }
+    }
+    $('progress').textContent=''
+    $('outcome').textContent=confirmed?'The device accepted setup.':'Setup was not confirmed. Check the home network before retrying.'
+    step('verifyStep')
+  })
+}
+$('verifySetup').onclick=()=>task('Looking for the same device on your home network…',async()=>{
+  const result=await request('/setup/verify','POST',{id:candidate.id})
+  await loadPlans()
+  lights=groupLights(result)
+  render()
+  step('')
+  $('progress').textContent='Verified on your LAN. Restart with ./run-local.sh --control for normal switch controls.'
+})
+async function start(){
+  const mode=await request('/setup/mode').catch(()=>({enabled:false}))
+  if(!mode.enabled) return refresh()
+  $('mode').textContent='Setup mode'
+  $('summary').textContent='Add a device'
+  $('stamp').textContent='Switch controls are disabled'
+  $('scan').hidden=$('refresh').hidden=true
+  $('add').click()
+}
+start()
+setInterval(async()=>{
+  if(!writable || busy || document.hidden || document.querySelector('dialog[open]') ||
+     !plans.some(p=>p.kind==='daily' || (p.kind==='timer' && !p.last))) return
+  try{
+    const data=await request('/routines')
+    if(!busy && JSON.stringify(data.items)!==JSON.stringify(plans)) await refresh()
+  }catch{ $('notice').textContent='Server unavailable. Check scheduled actions.' }
+},10000)
+</script>
+</html>
