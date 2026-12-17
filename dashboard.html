@@ -324,7 +324,7 @@ function refresh(discover=false){
     const info=await request('/status')
     writable=info.writes_enabled
     $('mode').textContent=writable?'● Local control':'Read only'
-    if(!writable) $('notice').textContent='Read only. Restart with ./run-local.sh --control to enable switches.'
+    if(!writable) $('notice').textContent='Read only. Restart with python run.py --control to enable switches.'
     const result=discover || !info.count ? await request('/discover','POST') : await request('/devices')
     await loadPlans()
     lights=groupLights(result)
@@ -382,8 +382,8 @@ $('add').onclick=()=>{
     const {enabled}=await request('/setup/mode').catch(()=>({enabled:false}))
     $('progress').textContent=''
     $('instructions').textContent=enabled?
-      'In macOS Wi-Fi settings, join the temporary WeMo network for this device. Stay connected even if macOS reports no internet. Return here to continue.':
-      'Setup is locked. When you have a spare device, stop the server in VS Code, run ./run-local.sh --setup and reload this page.'
+      'In Wi-Fi settings, join the temporary WeMo network for this device. Stay connected even if your computer reports no internet. Return here to continue.':
+      'Setup is locked. When you have a spare device, stop the server, run python run.py --setup and reload this page.'
     $('findSetup').hidden=!enabled
   })
 }
@@ -425,7 +425,7 @@ $('verifySetup').onclick=()=>task('Looking for the same device on your home netw
   lights=groupLights(result)
   render()
   step('')
-  $('progress').textContent='Verified on your LAN. Restart with ./run-local.sh --control for normal switch controls.'
+  $('progress').textContent='Verified on your LAN. Restart with python run.py --control for normal switch controls.'
 })
 async function start(){
   const mode=await request('/setup/mode').catch(()=>({enabled:false}))

@@ -34,7 +34,7 @@ class Join(BaseModel):
 
 def guard(request):
     if not enabled:
-        raise HTTPException(403, "Restart with ./run-local.sh --setup")
+        raise HTTPException(403, "Restart with python run.py --setup")
     origin = request.headers.get("origin")
     if origin not in ("http://localhost:8000", "http://127.0.0.1:8000") or origin != str(request.base_url).rstrip("/"):
         raise HTTPException(403, "Use the local dashboard on port 8000")
